@@ -67,7 +67,7 @@ public static class RootContext
 
 Zenjex provides two fluent builder types to keep the API surface familiar to Zenject users.
 
-**`BindingBuilder<T>`** — used during `InstallBindings` on a `ContainerBuilder`. Supports the full lifecycle API:
+**`BindingBuilder<T>`** - used during `InstallBindings` on a `ContainerBuilder`. Supports the full lifecycle API:
 
 ```csharp
 builder.Bind<IMyService>()       // returns BindingBuilder<IMyService>
@@ -78,7 +78,7 @@ builder.Bind<IMyService>()       // returns BindingBuilder<IMyService>
 
 Terminal methods (`AsSingle`, `AsTransient`, `AsScoped`, `AsEagerSingleton`) call the private `Commit()` method, which translates the accumulated state into a `ContainerBuilder.RegisterType()` or `ContainerBuilder.RegisterValue()` call. A committed builder throws on re-commit to catch accidental double-binding.
 
-**`ContainerBindingBuilder<T>`** — used for post-initialization binding on a live `Container` via `RootContext.Runtime.Bind<T>()`. It only supports `FromInstance(...).AsSingle()` — registering new types into an already-built container is not supported, only injecting pre-existing instances.
+**`ContainerBindingBuilder<T>`** - used for post-initialization binding on a live `Container` via `RootContext.Runtime.Bind<T>()`. It only supports `FromInstance(...).AsSingle()` - registering new types into an already-built container is not supported, only injecting pre-existing instances.
 
 ---
 
@@ -101,13 +101,13 @@ It maintains:
 - `_launched: bool` — whether `OnGameLaunched` has fired
 - `InjectedRecords: List<InjectedRecord>` — a log of every injection, read by the debugger window
 
-**Pass 1 — `OnContainerReady`** (fires synchronously inside `ProjectRootInstaller.Awake()` at order `-280`):
+**Pass 1 - `OnContainerReady`** (fires synchronously inside `ProjectRootInstaller.Awake()` at order `-280`):
 Walks all loaded scenes via `SceneManager.GetSceneAt(i)`, collects all `MonoBehaviour` components including inactive ones, checks `HasZenjexMembers`, and calls `ZenjexInjector.Inject`. Because this fires at order `-280`, every subsequent `Awake()` in the scene will already see populated fields.
 
-**Pass 2 — `OnGameLaunched`** (fires after `InstallGameInstanceRoutine()` completes):
+**Pass 2 - `OnGameLaunched`** (fires after `InstallGameInstanceRoutine()` completes):
 Runs the same scene walk again. Catches any objects whose dependencies were added during `InstallGameInstanceRoutine` and were therefore not resolvable in Pass 1. Sets `_launched = true`.
 
-**Pass 3 — `SceneManager.sceneLoaded`** (fires for every additively loaded scene after launch):
+**Pass 3 - `SceneManager.sceneLoaded`** (fires for every additively loaded scene after launch):
 Same walk, but for late-arriving scenes. Any `MonoBehaviour` injected in this pass had its `Awake()` run before injection — the runner emits a `ZNX-LATE` warning. Use `ZenjexBehaviour` to avoid this.
 
 **Double-injection protection**: `ZenjexBehaviour.Awake()` calls `ZenjexRunner.MarkInjected(this)` after injecting itself. The runner skips any instance ID already in `_injected`, so there is no race or redundant resolve between the base class and the runner passes.
