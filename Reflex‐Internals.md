@@ -25,8 +25,8 @@
 │  │                                                     │ │
 │  │   ReflexSettings ──► RootContainer                  │ │
 │  │                           │                         │ │
-│  │                    SceneContainer (per scene)        │ │
-│  │                     inherits from RootContainer      │ │
+│  │                    SceneContainer (per scene)       │ │
+│  │                     inherits from RootContainer     │ │
 │  └─────────────────────────────────────────────────────┘ │
 │                                                          │
 │  ┌─────────────────────────────────────────────────────┐ │
@@ -40,7 +40,7 @@
 └──────────────────────────────────────────────────────────┘
 ```
 
-Reflex owns the container lifecycle. Zenjex owns the injection orchestration and exposes a Zenject-compatible API on top. Neither layer has knowledge of the other's internals — Zenjex accesses Reflex only through `Container`, `ContainerBuilder`, and `IInstaller`.
+Reflex owns the container lifecycle. Zenjex owns the injection orchestration and exposes a Zenject-compatible API on top. Neither layer has knowledge of the other's internals - Zenjex accesses Reflex only through `Container`, `ContainerBuilder`, and `IInstaller`.
 
 ---
 
@@ -48,8 +48,8 @@ Reflex owns the container lifecycle. Zenjex owns the injection orchestration and
 
 Reflex uses a **parent-child container tree**. There are two levels in a typical setup:
 
-- **RootContainer** — built once from `ReflexSettings.RootScopes` before any scene loads. It holds bindings that should survive across all scenes: global services, configs, factories.
-- **SceneContainer** — created as a child scope of `RootContainer` each time a scene with a `ContainerScope` loads. It inherits all resolvers from its parent and can add or override bindings locally. It is disposed when the scene unloads.
+- **RootContainer** - built once from `ReflexSettings.RootScopes` before any scene loads. It holds bindings that should survive across all scenes: global services, configs, factories.
+- **SceneContainer** - created as a child scope of `RootContainer` each time a scene with a `ContainerScope` loads. It inherits all resolvers from its parent and can add or override bindings locally. It is disposed when the scene unloads.
 
 ```
 RootContainer
@@ -63,7 +63,7 @@ When resolving a type, a container looks in its own `ResolversByContract` dictio
 
 ## ContainerBuilder
 
-`ContainerBuilder` is the only way to produce a `Container`. It collects `Binding` objects — each pairing an `IResolver` with a set of contracts (types) — and then calls `Build()` to materialise the container.
+`ContainerBuilder` is the only way to produce a `Container`. It collects `Binding` objects — each pairing an `IResolver` with a set of contracts (types) - and then calls `Build()` to materialise the container.
 
 Key behaviours in `Build()`:
 
@@ -119,7 +119,7 @@ On **IL2CPP** (AOT platforms), `Expression.Compile()` is not available. `IL2CPPA
 
 Two caches eliminate repeated reflection scans:
 
-**`TypeConstructionInfoCache`** — stores `TypeConstructionInfo` per type, keyed by `TypeHandle.Value`. Each entry holds the compiled `ObjectActivator` delegate and a `MemberParamInfo[]` array describing constructor parameter types and default values. Built lazily on first `Construct()` call per type.
+**`TypeConstructionInfoCache`** - stores `TypeConstructionInfo` per type, keyed by `TypeHandle.Value`. Each entry holds the compiled `ObjectActivator` delegate and a `MemberParamInfo[]` array describing constructor parameter types and default values. Built lazily on first `Construct()` call per type.
 
 **`TypeInfoCache`** — stores `TypeAttributeInfo` per type: the lists of fields, properties, and methods that carry `[Inject]`. Built lazily on first `AttributeInjector.Inject()` call. Uses pooled `List<T>` instances during generation to avoid allocations in the scanning pass.
 
@@ -139,7 +139,7 @@ If the type implements `IAttributeInjectionContract`, it dispatches directly to 
 
 ---
 
-## Unity bootstrap — UnityInjector
+## Unity bootstrap - UnityInjector
 
 `UnityInjector` is the entry point that ties Reflex to the Unity player loop. It registers via `[RuntimeInitializeOnLoadMethod(AfterAssembliesLoaded)]`, which fires before any scene loads.
 
