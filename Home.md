@@ -41,8 +41,8 @@
 │  │                                                     │ │
 │  │   ReflexSettings ──► RootContainer                  │ │
 │  │                           │                         │ │
-│  │                    SceneContainer (per scene)        │ │
-│  │                     inherits from RootContainer      │ │
+│  │                    SceneContainer (per scene)       │ │
+│  │                     inherits from RootContainer     │ │
 │  └─────────────────────────────────────────────────────┘ │
 │                                                          │
 │  ┌─────────────────────────────────────────────────────┐ │
