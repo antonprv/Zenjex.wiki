@@ -1,6 +1,6 @@
 # Reflex: внутреннее устройство
 
-> **Language / Язык:** [English](Reflex‐Internals) | [Русский](Reflex-Internals.ru)
+> **Language / Язык:** [English](Reflex Internals) | [Русский](Reflex-Internals.ru)
 
 ## Содержание
 
